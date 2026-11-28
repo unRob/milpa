@@ -20,7 +20,7 @@ GO_DEPS=( milpa.go go.mod go.sum internal/**/*.go )
 # things checked by shellcheck
 SHELL_DEPS=( bootstrap.sh .milpa/**/*.sh repos/internal/**/*.sh )
 # things checked bats
-INTEGRATION_DEPS=( "${SHELL_DEPS[@]}" "${GO_DEPS[@]}" test/_helpers/*.bash test/*.bats test/commands/**/*.bats )
+INTEGRATION_DEPS=( "${SHELL_DEPS[@]}" "${GO_DEPS[@]}" test/test_helper/*.bash test/*.bats test/commands/**/*.bats )
 # things checked by go doctor
 DOCTOR_DEPS=( "${SHELL_DEPS[@]}" "${GO_DEPS[@]}" .milpa/commands/**/*.yaml )
 

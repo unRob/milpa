@@ -41,25 +41,6 @@ else
   fi
 fi
 
-@milpa.log info "Installing go packages"
-packages=(
-  gotest.tools/gotestsum@v1.10.1
-  github.com/mitchellh/gox@9f71238 # used to be 1.0.1 but there doesn't seem to be more releases?
-  github.com/golangci/golangci-lint/cmd/golangci-lint@v1.54.2
-)
-
-for package in "${packages[@]}"; do
-  name="$(basename "$package")"
-  bin="${name##@*}"
-  if command -v "$bin" >/dev/null; then
-    @milpa.log success "$package already installed"
-    continue
-  fi
-
-  @milpa.log info "Installing $package"
-  go install "$package" || @milpa.fail "Could not install $package"
-  @milpa.log success "Installed $package"
-done
 
 [[ -d "$ASDF_DIR" ]] && asdf reshim golang
 

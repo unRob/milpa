@@ -96,7 +96,7 @@ Command and docs are available at their names, replacing spaces with forward sla
 }
 
 var Docs = &command.Command{
-	Path:        []string{"help", "docs"},
+	Path:        []string{"help", "docs"}, // nolint:goconst
 	Summary:     "Displays docs on TOPIC",
 	Description: "Shows markdown-formatted documentation from milpa repos. See `" + _c.Milpa + " " + _c.HelpCommandName + " docs milpa repo docs` for more information on how to write your own.",
 	Arguments: command.Arguments{

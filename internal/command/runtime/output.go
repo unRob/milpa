@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/alessio/shellescape"
+	"al.essio.dev/pkg/shellescape"
 	"github.com/unrob/milpa/internal/command/kind"
 	"github.com/unrob/milpa/internal/command/meta"
 	_c "github.com/unrob/milpa/internal/constants"
@@ -47,7 +47,7 @@ func envVarName(name string, prefix string) *string {
 
 func envVarPair(name string, src valueSource, m meta.Meta) *string {
 	if src.Repeats() {
-		temp := []string{}
+		temp := []string{} // nolint:prealloc
 		var value string
 		for _, v := range src.ToValue().([]string) {
 			if m.Kind != kind.Executable {

@@ -7,10 +7,10 @@ import (
 	"strconv"
 	"strings"
 
+	"al.essio.dev/pkg/shellescape"
 	"git.rob.mx/nidito/chinampa/pkg/command"
 	"git.rob.mx/nidito/chinampa/pkg/env"
 	"git.rob.mx/nidito/chinampa/pkg/runtime"
-	"github.com/alessio/shellescape"
 	"github.com/spf13/pflag"
 	"github.com/unrob/milpa/internal/command/meta"
 	_c "github.com/unrob/milpa/internal/constants"
@@ -117,7 +117,7 @@ func EnvironmentMap(cmd *command.Command) map[string]string {
 // ToEval returns a sequence of commands to be interpreted by a shell.
 func ToEval(cmd *command.Command) string {
 	m := cmd.Meta.(meta.Meta)
-	output := []string{}
+	output := []string{} // nolint:prealloc
 	for name, value := range rootEnv() {
 		output = append(output, *envVarValue(m, name, value))
 	}

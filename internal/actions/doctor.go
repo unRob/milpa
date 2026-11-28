@@ -101,11 +101,12 @@ var Doctor = &command.Command{
 			}
 			for property, status := range report {
 				formatter := success
-				if status == 1 {
+				switch status {
+				case 1:
 					hasFailures = true
 					failures[cmd.FullName()]++
 					formatter = fail
-				} else if status == 2 {
+				case 2:
 					formatter = warn
 				}
 
@@ -127,7 +128,7 @@ var Doctor = &command.Command{
 		}
 
 		if failedOverall {
-			failureReport := []string{}
+			failureReport := make([]string, 0, len(failures))
 			for cmd, count := range failures {
 				plural := ""
 				if count > 1 {

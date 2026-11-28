@@ -83,10 +83,10 @@ var CommandTree = &command.Command{
 			Description: "The maximum depth to search for commands",
 		},
 		"format": &command.Option{
-			Default:     "text",
+			Default:     "text", // nolint:goconst
 			Description: "The format to output results in",
 			Values: &command.ValueSource{
-				Static: &([]string{"yaml", "json", "text", "autocomplete"}),
+				Static: &([]string{"yaml", "json", "text", "autocomplete"}), // nolint:goconst
 			},
 		},
 		"template": &command.Option{

@@ -2,11 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright © 2021 Roberto Hidalgo <milpa@un.rob.mx>
 bats_load_library 'milpa'
-_suite_setup
 bats_load_library 'bats-file'
 export LOCAL_REPO="$XDG_DATA_HOME/.milpa"
 
-setup() {
+function setup() {
+  bats_require_minimum_version 1.5.0
+  load '../../test_helper/bats-support/load'
+  load '../../test_helper/bats-assert/load'
   _common_setup
   mkdir -p .milpa/commands
 }
