@@ -9,29 +9,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           submodules: true
 
       - name: Install Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
           go-version: 1.26.x
 
-      - name: Setup BATS
-        uses: mig4/setup-bats@v1
+      - name: Setup Bats and bats libs
+        id: setup-bats
+        uses: bats-core/bats-action@4.1.0
         with:
-          bats-version: 1.10.0
+          bats-version: 1.14.0
 
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v6.1.0
+        uses: golangci/golangci-lint-action@v9.3.0
         with:
           skip-pkg-cache: true
-          version: v1.58.2
+          version: v2.15.0
           args: --timeout 3m --verbose
 
       - name: shellcheck
-        uses: ludeeus/action-shellcheck@master
+        uses: ludeeus/action-shellcheck@2.0.0
         with:
           check_together: 'yes'
           ignore_paths: test/test_helper/bats-assert test/test_helper/bats-file test/test_helper/bats-support
@@ -50,7 +51,6 @@ jobs:
 
       - name: Unit tests
         run: |
-          go install gotest.tools/gotestsum@latest
           $(pwd)/milpa dev test unit --coverage
 
       - name: Integration tests

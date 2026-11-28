@@ -14,10 +14,13 @@ fi
 
 @milpa.log info "Starting build for ${MILPA_ARG_TARGETS[*]}"
 mkdir -p "$output"
-CGO_ENABLED=0 GOFLAGS="-trimpath" gox build -osarch "${MILPA_ARG_TARGETS[*]}" \
-  -parallel="$MILPA_OPT_PARALLEL" \
-  -ldflags "-s -w -X main.version=${MILPA_VERSION}" \
-  -output "$output/{{.OS}}-{{.Arch}}" || @milpa.fail "Could not build with gox"
+
+parallel --colsep '/' \
+  'GOOS={1} GOARCH={2} CGO_ENABLED=0 \
+  go build -trimpath \
+    -ldflags="-s -w -X  main.version='"${MILPA_VERSION}"'" \
+    -o '"$output"'/{1}-{2} .' \
+  ::: "${MILPA_ARG_TARGETS[*]}" || @milpa.fail "Failed during build"
 @milpa.log success "Build complete"
 
 
@@ -54,14 +57,14 @@ function fetchDoc () {
 }
 
 function renderDoc() {
-  @milpa.log info "Serializing docs for $path"
+  @milpa.log info "Serializing docs for $1"
   mkdir -p "${html}${1:-}"
 
   set -o pipefail
-  fetchDoc "$path" |
-    tidy -quiet -wrap 0 -indent - > "${html}/${path}${path+/}index.html"
+  fetchDoc "$1" |
+    tidy -quiet -wrap 0 -indent - > "${html}/${1}${1+/}index.html"
 
-  [[ "$?" -gt 1 ]] && @milpa.fail "Could not tidy up $path"
+  [[ "$?" -gt 1 ]] && @milpa.fail "Could not tidy up $1"
   return 0
 }
 
@@ -84,7 +87,7 @@ trap 'rm "$MILPA_ROOT/.milpa/docs/milpa/changelog.md"; kill -9 "$pid"' ERR EXIT
 sleep 3
 
 mkdir "$html"
-renderDoc "/"
+renderDoc "/" || @milpa.fail "Could not render index"
 
 while read -r path; do
   renderDoc "$path" || @milpa.fail "Could not fetch $path"
