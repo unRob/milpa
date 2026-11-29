@@ -186,7 +186,7 @@ var MilpaTrueColorDark = ansi.StyleConfig{
 		StyleBlock: ansi.StyleBlock{
 			StylePrimitive: ansi.StylePrimitive{
 				Color:           new("230"),
-				BackgroundColor: new("22"),
+				BackgroundColor: new("#2b3c2d"),
 			},
 		},
 
@@ -283,8 +283,7 @@ var MilpaTrueColorLight = ansi.StyleConfig{
 	CodeBlock: ansi.StyleCodeBlock{
 		StyleBlock: ansi.StyleBlock{
 			StylePrimitive: ansi.StylePrimitive{
-				Color:           new("230"),
-				BackgroundColor: new("22"),
+				BackgroundColor: new("#cefcd3"),
 			},
 		},
 
@@ -403,8 +402,8 @@ var MilpaLight = ansi.StyleConfig{
 	CodeBlock: ansi.StyleCodeBlock{
 		StyleBlock: ansi.StyleBlock{
 			StylePrimitive: ansi.StylePrimitive{
-				Color:           new("230"),
-				BackgroundColor: new("22"),
+				Color:           new("22"),
+				BackgroundColor: new("193"),
 			},
 		},
 

@@ -4,11 +4,11 @@ go 1.26.0
 
 // Chinampa came from this repo, and we're the primary consumer
 // keeping this comment handy to debug
-replace git.rob.mx/nidito/chinampa => ../chinampa
+// replace git.rob.mx/nidito/chinampa => ../chinampa
 
 require (
 	al.essio.dev/pkg/shellescape v1.6.1
-	git.rob.mx/nidito/chinampa v1.0.0-rc.4
+	git.rob.mx/nidito/chinampa v0.3.1-0.20261129065614-9d433c858814
 	github.com/alecthomas/chroma/v2 v2.27.0
 	github.com/bmatcuk/doublestar/v4 v4.10.7
 	github.com/charmbracelet/glamour v1.0.0
