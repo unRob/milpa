@@ -2,11 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright © 2021 Roberto Hidalgo <milpa@un.rob.mx>
 bats_load_library 'milpa'
-_suite_setup
 bats_load_library 'bats-file'
 export LOCAL_REPO="$XDG_DATA_HOME/.milpa"
 
-setup() {
+function setup() {
+  bats_require_minimum_version 1.5.0
+  load '../../test_helper/bats-support/load'
+  load '../../test_helper/bats-assert/load'
   _common_setup
   mkdir -p .milpa/commands
 }
@@ -14,10 +16,10 @@ setup() {
 @test "itself docs" {
   # regenerate with
   # MILPA_HELP_STYLE=markdown MILPA_ROOT="$(pwd)" MILPA_PATH="$(pwd)/.milpa" MILPA_PATH_PARSED=true milpa help docs milpa | tee test/fixtures/readme.txt
-  run diff -u -L "live" <(milpa help docs milpa) -L "fixture" <(cat "$(fixture readme.txt)")
+  run diff -u -L "live" <(milpa help docs milpa) -L "fixtures/readme.txt" <(cat "$(fixture readme.txt)")
   assert_success
 
-  run diff -u -L "live" <(milpa help docs milpa environment) -L "fixture" <(cat "$(fixture environment.txt)")
+  run diff -u -L "live" <(milpa help docs milpa environment) -L "fixtures/environment.txt" <(cat "$(fixture environment.txt)")
   assert_success
 
   run milpa __complete help docs ""

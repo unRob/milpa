@@ -1,6 +1,7 @@
 version: "2"
 linters:
   enable:
+    - copyloopvar
     - goconst
     - gocritic
     - gocyclo
@@ -9,6 +10,7 @@ linters:
     - misspell
     - nakedret
     - nilerr
+    - prealloc
     - revive
     - staticcheck
     - tagliatelle
@@ -37,6 +39,12 @@ linters:
       - third_party$
       - builtin$
       - examples$
+    rules:
+      - path: _test\.go
+        linters:
+          - goconst
+          - revive
+          - prealloc
 formatters:
   enable:
     - gofmt

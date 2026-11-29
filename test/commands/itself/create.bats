@@ -2,11 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright © 2021 Roberto Hidalgo <milpa@un.rob.mx>
 bats_load_library 'milpa'
-_suite_setup
-bats_load_library 'bats-file'
 export LOCAL_REPO="$XDG_DATA_HOME/.milpa"
 
-setup() {
+function setup() {
+  bats_require_minimum_version 1.5.0
+  load '../../test_helper/bats-support/load'
+  load '../../test_helper/bats-assert/load'
+  load '../../test_helper/bats-file/load'
   _common_setup
   mkdir -p .milpa/commands
 }
@@ -45,17 +47,27 @@ setup() {
   assert_output ""
 }
 
-@test "itself create something-executable --executable" {
-  run milpa itself create something-executable --executable
+@test "itself create --kind executable something-executable" {
+  run milpa itself create --kind executable something-executable
   assert_success
   assert_file_exist "$LOCAL_REPO/commands/something-executable"
   assert_file_exist "$LOCAL_REPO/commands/something-executable.yaml"
   assert_file_executable "$LOCAL_REPO/commands/something-executable"
 
-  run milpa itself create something-executable --executable
+  run milpa itself create --kind executable something-executable
   assert_failure 2
   assert_output --partial "Command already exists"
+
+  echo '#!/usr/bin/env bash' >"$LOCAL_REPO/commands/something-executable"
+  echo 'env | grep ^MILPA | sort' >>"$LOCAL_REPO/commands/something-executable"
+
+  run milpa something-executable
+  assert_output --partial "MILPA_COMMAND_KIND=executable"
+  assert_output --partial "MILPA_COMMAND_NAME=milpa something-executable"
+  refute_output --partial "MILPA_OPT_"
+  refute_output --partial "MILPA_ARG_"
 }
+
 
 @test "itself create something-elsewhere --repo somewhere-else" {
   run milpa itself create something-elsewhere --repo "$BATS_TEST_TMPDIR/somewhere-else/.milpa"

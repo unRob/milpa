@@ -60,7 +60,7 @@ func contentsForRequest(comps []string) ([]byte, string, error) {
 	var args []string
 	var err error
 	root := command.Root.Cobra.Root()
-	if len(comps) == 1 && comps[0] == "help" {
+	if len(comps) == 1 && comps[0] == "help" { // nolint:goconst
 		cmd, _, err = root.Find([]string{"help"})
 		args = []string{}
 	} else {
@@ -74,14 +74,13 @@ func contentsForRequest(comps []string) ([]byte, string, error) {
 		return notFoundContents, desc, fmt.Errorf("not found: %s", comps)
 	}
 
-	isDocsCommand := len(args) == 2 && (args[0] == "help" && args[1] == "docs")
+	isDocsCommand := len(args) == 2 && (args[0] == "help" && args[1] == "docs") // nolint:goconst
 	if cmd.Name() == "docs" || isDocsCommand {
 		log.Debugf("Rendering docs for args %s", args)
 		helpMD.WriteString("\n")
 		if len(args) == 0 || isDocsCommand {
 			log.Trace("Rendering docs main help page")
 			cmd.SetOut(&helpMD)
-			cmd.SetErr(&helpMD)
 			if err := cmd.Help(); err != nil {
 				return nil, "", fmt.Errorf("error: %s", err)
 			}
@@ -97,7 +96,6 @@ func contentsForRequest(comps []string) ([]byte, string, error) {
 	} else {
 		log.Tracef("Rendering command help for %s, args: %s", cmd.Name(), args)
 		cmd.SetOut(&helpMD)
-		cmd.SetErr(&helpMD)
 
 		if err := cmd.Help(); err != nil {
 			return nil, "", fmt.Errorf("error: %s", err)

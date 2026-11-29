@@ -12,5 +12,5 @@ if [[ "${MILPA_OPT_COVERAGE}" ]]; then
   mkdir -p "$cover_dir"
   args=( -test.gocoverdir="$cover_dir" --coverpkg=./...)
 fi
-gotestsum --format short -- ./... "${args[@]}" || exit 2
+go tool gotestsum --format short -- ./... "${args[@]}" || exit 2
 @milpa.log "$after_run" "Unit tests passed"

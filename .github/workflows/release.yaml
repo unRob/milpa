@@ -11,14 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Install Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
-          go-version: 1.25.8
+          go-version: 1.26.x
 
       - name: Setup dependencies
         run: |
@@ -31,8 +31,8 @@ jobs:
           sudo mv htmlq /usr/local/bin/htmlq
           echo "::endgroup::"
 
-          echo "::group::build compa"
-          go build -ldflags "-s -w -X main.version=CI" -o compa
+          echo "::group::build milpa locally"
+          go build -ldflags "-s -w -X main.version=CI" -o milpa
           echo "::endgroup::"
 
           echo "::group::Release notes"
@@ -48,9 +48,6 @@ jobs:
           wc -c dist/release-notes.md
           cat dist/release-notes.md
           echo "::endgroup::"
-
-          go get -u github.com/mitchellh/gox
-          go install github.com/mitchellh/gox
 
       - name: create release
         id: build
@@ -88,7 +85,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
 
       - name: update github pages
-        uses: JamesIves/github-pages-deploy-action@v4.8.0
+        uses: JamesIves/github-pages-deploy-action@v4.6.3
         # re-enable when we only wanna build for stable releases
         # if: ${{ steps.build.outputs.prerelease == "false" }}
         with:

@@ -180,6 +180,7 @@ func (r *milpaRenderer) RegisterFuncs(reg renderer.NodeRendererFuncRegisterer) {
 
 func (r *milpaRenderer) renderHeading(w util.BufWriter, source []byte, node ast.Node, entering bool) (ast.WalkStatus, error) {
 	hn := node.(*ast.Heading)
+
 	text := string(hn.Lines().Value(source))
 
 	slug, ok := node.AttributeString("id")
@@ -190,7 +191,7 @@ func (r *milpaRenderer) renderHeading(w util.BufWriter, source []byte, node ast.
 
 	if entering {
 		node.SetAttribute([]byte("id"), slug)
-		log.Tracef("entering header %s (%d)", node.Lines().Value(source), node.ChildCount())
+		log.Tracef("entering header %s (%d)", source, node.ChildCount())
 		_, err := fmt.Fprintf(w, `<div class="content-header-wrapper"><h%d class="content-header" id="%s">`, hn.Level, slug)
 		if err != nil {
 			log.Errorf("Error writing header: %s", err)
@@ -236,7 +237,7 @@ func commandSerializer(pageTree *Page, names *[]string) func(cmd *command.Comman
 	return func(cmd *command.Command) error {
 		current := pageTree
 		path := cmd.Path
-		if path[0] == "milpa" {
+		if path[0] == "milpa" { // nolint:goconst
 			path = path[1:]
 		}
 		log.Tracef("creating tree for %s, current: %d", path, len(*current.Children))
@@ -290,7 +291,7 @@ func docsSerializer(pageTree *Page, names *[]string) error {
 	for _, doc := range allDocs {
 		current := pageTree
 		d := strings.TrimSuffix(strings.SplitN(doc, ".milpa/docs/", 2)[1], ".md")
-		path := append([]string{"help", "docs"}, strings.Split(d, "/")...)
+		path := append([]string{"help", "docs"}, strings.Split(d, "/")...) // nolint:goconst
 		if path[len(path)-1] == "index" {
 			path = path[0 : len(path)-1]
 		}
