@@ -24,9 +24,8 @@ func TestArgumentsToEnv(t *testing.T) {
 			Expect: []string{"export MILPA_ARG_FIRST=something"},
 			Command: &command.Command{
 				Meta: meta.Meta{
-					Name:  []string{"test", "required", "present"},
-					Kind:  kind.ShellScript,
-					Shell: kind.ShellBash,
+					Name: []string{"test", "required", "present"},
+					Kind: kind.Source,
 				},
 				Arguments: []*command.Argument{
 					{
@@ -41,9 +40,8 @@ func TestArgumentsToEnv(t *testing.T) {
 			Expect: []string{"export MILPA_ARG_FIRST=default"},
 			Command: &command.Command{
 				Meta: meta.Meta{
-					Name:  []string{"test", "default", "present"},
-					Kind:  kind.ShellScript,
-					Shell: kind.ShellBash,
+					Name: []string{"test", "default", "present"},
+					Kind: kind.Source,
 				},
 				Arguments: []*command.Argument{
 					{
@@ -61,9 +59,8 @@ func TestArgumentsToEnv(t *testing.T) {
 			},
 			Command: &command.Command{
 				Meta: meta.Meta{
-					Name:  []string{"test", "variadic"},
-					Kind:  kind.ShellScript,
-					Shell: kind.ShellBash,
+					Name: []string{"test", "variadic"},
+					Kind: kind.Source,
 				},
 				Arguments: []*command.Argument{
 					{
@@ -85,9 +82,8 @@ func TestArgumentsToEnv(t *testing.T) {
 			},
 			Command: &command.Command{
 				Meta: meta.Meta{
-					Name:  []string{"test", "variadic"},
-					Kind:  kind.ShellScript,
-					Shell: kind.ShellBash,
+					Name: []string{"test", "variadic"},
+					Kind: kind.Source,
 				},
 				Arguments: []*command.Argument{
 					{
@@ -129,9 +125,8 @@ func TestArgumentsToEnv(t *testing.T) {
 			Expect: []string{"export MILPA_ARG_FIRST=default"},
 			Command: &command.Command{
 				Meta: meta.Meta{
-					Name:  []string{"test", "static", "default"},
-					Kind:  kind.ShellScript,
-					Shell: kind.ShellBash,
+					Name: []string{"test", "static", "default"},
+					Kind: kind.Source,
 				},
 				Arguments: []*command.Argument{
 					{
@@ -152,9 +147,8 @@ func TestArgumentsToEnv(t *testing.T) {
 			Expect: []string{"export MILPA_ARG_FIRST=good"},
 			Command: &command.Command{
 				Meta: meta.Meta{
-					Name:  []string{"test", "static", "good"},
-					Kind:  kind.ShellScript,
-					Shell: kind.ShellBash,
+					Name: []string{"test", "static", "good"},
+					Kind: kind.Source,
 				},
 				Arguments: []*command.Argument{
 					{
@@ -175,9 +169,8 @@ func TestArgumentsToEnv(t *testing.T) {
 			Expect: []string{"export MILPA_ARG_FIRST=good"},
 			Command: &command.Command{
 				Meta: meta.Meta{
-					Name:  []string{"test", "script", "good"},
-					Kind:  kind.ShellScript,
-					Shell: kind.ShellBash,
+					Name: []string{"test", "script", "good"},
+					Kind: kind.Source,
 				},
 				Arguments: []*command.Argument{
 					{
@@ -235,9 +228,8 @@ func TestOptionsToEnv(t *testing.T) {
 			Expect: []string{"export MILPA_OPT_FIRST=something", "export MILPA_VERBOSE=true"},
 			Command: &command.Command{
 				Meta: meta.Meta{
-					Name:  []string{"test", "string"},
-					Kind:  kind.ShellScript,
-					Shell: kind.ShellBash,
+					Name: []string{"test", "string"},
+					Kind: kind.Source,
 				},
 				Options: command.Options{
 					"first": &command.Option{
@@ -266,9 +258,8 @@ func TestOptionsToEnv(t *testing.T) {
 			Expect: []string{"export MILPA_OPT_FIRST=1"},
 			Command: &command.Command{
 				Meta: meta.Meta{
-					Name:  []string{"test", "int"},
-					Kind:  kind.ShellScript,
-					Shell: kind.ShellBash,
+					Name: []string{"test", "int"},
+					Kind: kind.Source,
 				},
 				Options: command.Options{
 					"first": &command.Option{
@@ -282,9 +273,8 @@ func TestOptionsToEnv(t *testing.T) {
 			Expect: []string{"export MILPA_OPT_FIRST=true"},
 			Command: &command.Command{
 				Meta: meta.Meta{
-					Name:  []string{"test", "bool"},
-					Kind:  kind.ShellScript,
-					Shell: kind.ShellBash,
+					Name: []string{"test", "bool"},
+					Kind: kind.Source,
 				},
 				Options: command.Options{
 					"first": &command.Option{
@@ -298,9 +288,8 @@ func TestOptionsToEnv(t *testing.T) {
 			Expect: []string{"export MILPA_OPT_FIRST="},
 			Command: &command.Command{
 				Meta: meta.Meta{
-					Name:  []string{"test", "bool-false"},
-					Kind:  kind.ShellScript,
-					Shell: kind.ShellBash,
+					Name: []string{"test", "bool-false"},
+					Kind: kind.Source,
 				},
 				Options: command.Options{
 					"first": &command.Option{
@@ -314,9 +303,8 @@ func TestOptionsToEnv(t *testing.T) {
 			Expect: []string{"declare -a MILPA_OPT_PATO=( quem 'quem quem' )"},
 			Command: &command.Command{
 				Meta: meta.Meta{
-					Name:  []string{"test", "repeated", "bash"},
-					Kind:  kind.ShellScript,
-					Shell: kind.ShellBash,
+					Name: []string{"test", "repeated", "bash"},
+					Kind: kind.Source,
 				},
 				Options: command.Options{
 					"pato": &command.Option{

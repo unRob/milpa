@@ -3,7 +3,6 @@
 package command
 
 import (
-	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -32,13 +31,10 @@ func New(path string, repo string) (cmd *command.Command, err error) {
 	case kind.Executable:
 		cmd.Action = runtime.Run
 		spec = path + ".yaml"
-	case kind.ShellScript, kind.Source:
+	case kind.Source:
 		cmd.Action = runtime.Run
 		spec = strings.TrimSuffix(path, filepath.Ext(path)) + ".yaml"
 		logger.Main.Debugf("inner spec %s", spec)
-		if m.Shell == kind.ShellUnknown {
-			return cmd, fmt.Errorf("could not find a shell to run %s", path)
-		}
 	default:
 		logger.Main.Fatalf("unknown kind: %s", m.Kind)
 	}

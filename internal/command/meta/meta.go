@@ -18,8 +18,7 @@ type Meta struct {
 	// Name is a list of words naming this command
 	Name []string `json:"name" yaml:"name"`
 	// Kind can be executable (a binary or executable file), source (.sh file), or virtual (a sub-command group)
-	Kind  kind.Kind  `json:"kind" yaml:"kind"`
-	Shell kind.Shell `json:"shell" yaml:"shell"`
+	Kind  kind.Kind `json:"kind" yaml:"kind"`
 	Error error
 }
 
@@ -40,17 +39,9 @@ func ForPath(path string, repo string) (meta Meta) {
 
 		switch extension {
 		case ".sh", ".bash":
-			meta.Kind = kind.ShellScript
-			meta.Shell = kind.ShellBash
-		// case ".fish":
-		// 	meta.Kind = kind.ShellScript
-		// 	meta.Shell = kind.ShellFish
-		// case ".zsh":
-		// 	meta.Kind = kind.ShellScript
-		// 	meta.Shell = kind.ShellZSH
+			meta.Kind = kind.Source
 		default:
 			meta.Kind = kind.Executable
-			meta.Shell = kind.ShellUnknown
 		}
 	}
 
