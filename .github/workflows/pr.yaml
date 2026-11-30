@@ -35,8 +35,6 @@ jobs:
         with:
           check_together: 'yes'
           ignore_paths: test/test_helper/bats-assert test/test_helper/bats-file test/test_helper/bats-support
-          # unsure why action picks up zsh scripts, but it shouldn't
-          ignore_names: runtime.zsh
 
       - name: Build milpa and environment
         run: |

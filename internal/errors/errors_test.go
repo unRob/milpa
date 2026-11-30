@@ -37,24 +37,6 @@ func TestSpecError(t *testing.T) {
 			Expected: `config.yaml good template problem`,
 			Template: `{{ .Path }} {{ .CommandName }} {{ .Err }}`,
 		},
-		// 		{
-		// 			Err: errors.SpecError{
-		// 				Path: "config.yaml",
-		// 				Err:  fmt.Errorf("problem"),
-		// 			},
-		// 			Expected: "Invalid configuration at config.yaml: problem",
-		// 			Help:     "Invalid configuration at config.yaml: problem",
-		// 		},
-		// 		{
-		// 			Err: errors.SpecError{
-		// 				Path:        "config.yaml",
-		// 				Err:         fmt.Errorf("problem"),
-		// 				CommandName: "test",
-		// 			},
-		// 			Expected: "Invalid configuration at config.yaml: problem",
-		// 			Help: `> something
-		// **help**`,
-		// 		},
 	}
 
 	originalTemplate := template.Must(errors.BadSpecTpl.Clone())
