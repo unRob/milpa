@@ -12,7 +12,7 @@ import (
 )
 
 func IsDir(path string, warn bool) bool {
-	if fi, err := os.Stat(path); err == nil { // nolint: gosec
+	if fi, err := os.Stat(filepath.Clean(path)); err == nil { // nolint:gosec
 		if fi.Mode().IsDir() {
 			return true
 		}
@@ -69,7 +69,7 @@ func (pb *PathBuilder) resolve() {
 	var wg sync.WaitGroup
 	for idx, lookup := range pb.lookups {
 		wg.Add(1)
-		lookup := lookup
+
 		layerID := idx + 10
 		go func() {
 			defer wg.Done()
@@ -124,8 +124,8 @@ func (pb *PathBuilder) Add(layerID int, path string) {
 
 func (pb *PathBuilder) Ordered() []string {
 	pb.resolve()
-	res := []string{}
-	keys := []int{}
+	keys := make([]int, 0, len(pb.layers))
+	res := []string{} // nolint:prealloc
 	for key := range pb.layers {
 		keys = append(keys, key)
 	}

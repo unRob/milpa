@@ -9,45 +9,45 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           submodules: true
 
       - name: Install Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
-          go-version: 1.25.8
+          go-version: 1.26.x
 
-      - name: Setup BATS
-        uses: bats-core/bats-action@4.0.0
+      - name: Setup Bats and bats libs
+        id: setup-bats
+        uses: bats-core/bats-action@4.1.0
         with:
-          bats-version: 1.13.0
+          bats-version: 1.14.0
 
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9.2.0
+        uses: golangci/golangci-lint-action@v9.3.0
         with:
-          version: v2.11.2
+          version: v2.15.0
           args: --timeout 3m --verbose
 
       - name: shellcheck
-        uses: ludeeus/action-shellcheck@master
+        uses: ludeeus/action-shellcheck@2.0.0
         with:
           check_together: 'yes'
-          ignore_paths: test/_helpers/bats-assert test/_helpers/bats-file test/_helpers/bats-support
+          ignore_paths: test/test_helper/bats-assert test/test_helper/bats-file test/test_helper/bats-support
 
-      - name: Build compa and environment
+      - name: Build milpa and environment
         run: |
           version="test-$(date -u "+%s")"
           echo "TEST_MILPA_VERSION=$version" >> $GITHUB_ENV
           echo "MILPA_ROOT=$(pwd)" >> $GITHUB_ENV
           echo "MILPA_PATH=$(pwd)/internal" >> $GITHUB_ENV
           echo "MILPA_UPDATE_CHECK_DISABLED=1" >> $GITHUB_ENV
-          echo "BATS_LIB_PATH=$(pwd)/test/_helpers" >> $GITHUB_ENV
-          go build -ldflags "-s -w -X main.version=${version}" -o compa -cover
+          echo "BATS_LIB_PATH=$(pwd)/test/test_helper" >> $GITHUB_ENV
+          go build -ldflags "-X main.version=${version}" -tags coverage -o compa -cover -covermode=atomic
 
       - name: Unit tests
         run: |
-          go install gotest.tools/gotestsum@latest
           $(pwd)/milpa dev test unit --coverage
 
       - name: Integration tests
@@ -61,8 +61,8 @@ jobs:
           $(pwd)/milpa itself doctor
           $(pwd)/milpa dev test coverage-report
 
-
-      - name: Send coverage
-        uses: shogo82148/actions-goveralls@v1
+      - name: Coveralls
+        uses: coverallsapp/github-action@v2
         with:
-          path-to-profile: test/coverage.cov
+          file: test/coverage.cov
+          format: golang

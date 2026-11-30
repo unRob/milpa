@@ -22,6 +22,7 @@ export MILPA_COMPA="${MILPA_COMPA:-$MILPA_ROOT/compa}"
 if [[ $1 == "__complete"* ]] ||
   [[ "$*" == "itself doctor"* ]] ||
   [[ $1 == "--version" ]] ||
+  [[ $1 == "__command_tree" ]] ||
   [[ "$1 $2 $3" == "help docs --server" ]]; then
   exec "$MILPA_COMPA" "$@";
 fi
@@ -69,13 +70,17 @@ function @milpa.fail () {
   exit 2
 }
 
+for var in $(env | grep -oE '^MILPA_(ARG|OPT)_([^= ]+)'); do
+  unset "$var"
+done
+
 # create some files pipes for compa
 compaOut=$(mktemp -t "compaOut.XXXXXX")
 compaErr=$(mktemp -t "compaErr.XXXXXX")
 trap 'rm -rf $compaOut $compaErr' ERR EXIT TERM
 
 # figure out what the user is asking for
-COMPA_OUT="$compaOut" "$MILPA_COMPA" "$@" 2>"$compaErr" || {
+COMPA_OUT=3 "$MILPA_COMPA" "$@" 3>"$compaOut" 2>"$compaErr" || {
   exitCode=$?
 
   # provide answers to life, the universe and everything
@@ -94,6 +99,13 @@ COMPA_OUT="$compaOut" "$MILPA_COMPA" "$@" 2>"$compaErr" || {
   rm -rf "$compaOut" "$compaErr"
   exit $exitCode
 }
+exitCode=$?
+
+
+
+# for var in $(env | grep -E '^MILPA_(ARG|OPT)_([^ ]+)'); do
+#   unset "$var"
+# done
 
 # load parsed arguments and MILPA_ environment variables
 set -o allexport
@@ -101,6 +113,7 @@ set -o allexport
 source "$compaOut" || @milpa.fail "Failed setting command environment"
 set +o allexport
 if [[ -z "$MILPA_COMMAND_KIND" ]]; then
+  @milpa.log info "exitCode: $exitCode"
   @milpa.log info "lookup stderr: $(cat "$compaErr")"
   @milpa.log info "lookup stdout: $(cat "$compaOut")"
   @milpa.log info "milpa environment:"
@@ -141,7 +154,7 @@ fi
 case "$MILPA_COMMAND_KIND" in
   executable)
     exec "$MILPA_COMMAND_PATH" "$@" ;;
-  source)
+  source|shell-script)
     # shellcheck disable=1090
     source "$MILPA_COMMAND_PATH";;
   *)

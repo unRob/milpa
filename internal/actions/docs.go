@@ -17,12 +17,12 @@ import (
 	"git.rob.mx/nidito/chinampa/pkg/errors"
 	"git.rob.mx/nidito/chinampa/pkg/render"
 	"git.rob.mx/nidito/chinampa/pkg/statuscode"
-	"github.com/sirupsen/logrus"
 	"github.com/spf13/cobra"
+	"github.com/unrob/milpa/internal/command/meta"
 	"github.com/unrob/milpa/internal/docs"
+	"github.com/unrob/milpa/internal/repo"
 
 	"git.rob.mx/nidito/chinampa/pkg/logger"
-	milpaCommand "github.com/unrob/milpa/internal/command"
 	_c "github.com/unrob/milpa/internal/constants"
 	"github.com/unrob/milpa/internal/lookup"
 )
@@ -96,7 +96,7 @@ Command and docs are available at their names, replacing spaces with forward sla
 }
 
 var Docs = &command.Command{
-	Path:        []string{"help", "docs"},
+	Path:        []string{"help", "docs"}, // nolint:goconst
 	Summary:     "Displays docs on TOPIC",
 	Description: "Shows markdown-formatted documentation from milpa repos. See `" + _c.Milpa + " " + _c.HelpCommandName + " docs milpa repo docs` for more information on how to write your own.",
 	Arguments: command.Arguments{
@@ -145,10 +145,10 @@ var Docs = &command.Command{
 			Default:     "http://localhost:4242",
 		},
 	},
-	Meta: milpaCommand.Meta{
-		Path: os.Getenv(_c.EnvVarMilpaRoot) + "/milpa/docs",
+	Meta: meta.Meta{
+		Path: repo.Root + "/milpa/docs",
 		Name: []string{_c.HelpCommandName, "docs"},
-		Repo: os.Getenv(_c.EnvVarMilpaRoot),
+		Repo: repo.Root,
 		Kind: "docs",
 	},
 	Action: func(cmd *command.Command) error {
@@ -183,7 +183,7 @@ var Docs = &command.Command{
 				if helpErr != nil {
 					os.Exit(statuscode.ProgrammerError)
 				}
-				logrus.Error(err)
+				logger.Error(err)
 				os.Exit(statuscode.Usage)
 			}
 			return errors.NotFound{Msg: err.Error()}
@@ -210,7 +210,7 @@ var Docs = &command.Command{
 			return err
 		}
 
-		if _, err := cmd.Cobra.OutOrStderr().Write(doc); err != nil {
+		if _, err := cmd.Cobra.OutOrStdout().Write(doc); err != nil {
 			return err
 		}
 		AfterHelp(statuscode.RenderHelp)

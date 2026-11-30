@@ -5,6 +5,6 @@
 cd "$MILPA_ROOT" || @milpa.fail "could not cd into $MILPA_ROOT"
 
 @milpa.log info "Linting go files"
-golangci-lint run || exit 2
+go tool golangci-lint run || exit 2
 @milpa.log complete "Go files are up to spec"
 

@@ -17,6 +17,7 @@ fi
 
 cd "$MILPA_ROOT" || @milpa.fail "could not cd into $MILPA_ROOT"
 if [[ "${MILPA_OPT_COVERAGE}" ]]; then
+  @milpa.log info "setting up coverage for integration tests"
   export GOCOVERDIR="$MILPA_ROOT/test/coverage/integration"
   rm -rf "$GOCOVERDIR"
   mkdir -p "$GOCOVERDIR"
@@ -24,6 +25,6 @@ fi
 # shellcheck disable=2155
 export TEST_MILPA_VERSION="$("$MILPA_ROOT/compa" --version 2>&1)"
 @milpa.log info "Running integration tests"
-export BATS_LIB_PATH="$MILPA_ROOT/test/_helpers"
-env bats --timing --formatter "$formatter" "${MILPA_ARG_PATHS[@]}" || exit 2
+export BATS_LIB_PATH="$MILPA_ROOT/test/test_helper"
+env bats --timing --formatter "$formatter" --print-output-on-failure --setup-suite-file "$MILPA_ROOT/test/setup_suite.bash" "${MILPA_ARG_PATHS[@]}" || exit 2
 @milpa.log complete "Integration tests passed"
