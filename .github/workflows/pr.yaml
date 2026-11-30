@@ -61,8 +61,8 @@ jobs:
           $(pwd)/milpa itself doctor
           $(pwd)/milpa dev test coverage-report
 
-
-      - name: Send coverage
-        uses: shogo82148/actions-goveralls@v1
+      - name: Coveralls
+        uses: coverallsapp/github-action@v2
         with:
-          path-to-profile: test/coverage.cov
+          file: test/coverage.cov
+          format: golang

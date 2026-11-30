@@ -18,7 +18,7 @@ if [[ "${MILPA_OPT_COVERAGE}" ]]; then
   #   grep -E '(milpa|chinampa)' |
   #   paste -sd "," -)" )
   @milpa.log info "Collecting coverage"
-  args+=( -cover -coverpkg=./... -tags coverage )
+  args+=( -cover --covermode=atomic -coverpkg=./... -tags coverage )
 fi
 
 @milpa.log info "Building compa version $VERSION"

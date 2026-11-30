@@ -10,7 +10,7 @@ if [[ "${MILPA_OPT_COVERAGE}" ]]; then
   cover_dir="$MILPA_ROOT/test/coverage/unit"
   rm -rf "$cover_dir"
   mkdir -p "$cover_dir"
-  args=( -test.gocoverdir="$cover_dir" --coverpkg=./...)
+  args=( -test.gocoverdir="$cover_dir" -covermode=atomic --coverpkg=./...)
 fi
 go tool gotestsum --format short -- ./... "${args[@]}" || exit 2
 @milpa.log "$after_run" "Unit tests passed"
