@@ -16,6 +16,180 @@ func uintPointer(number uint) *uint { return &number }
 
 func boolptr(b bool) *bool { return &b }
 
+func CodeBlockDark(bg string) *ansi.Chroma {
+	return &ansi.Chroma{
+		Text: ansi.StylePrimitive{
+			Color:           new("#C4C4C4"),
+			BackgroundColor: new(bg),
+		},
+		Error: ansi.StylePrimitive{
+			Color:           new("#F1F1F1"),
+			BackgroundColor: new("#F05B5B"),
+		},
+		Comment: ansi.StylePrimitive{
+			Color: new("#676767"),
+		},
+		CommentPreproc: ansi.StylePrimitive{
+			Color: new("#FF875F"),
+		},
+		Keyword: ansi.StylePrimitive{
+			Color: new("#00AAFF"),
+		},
+		KeywordReserved: ansi.StylePrimitive{
+			Color: new("#FF5FD2"),
+		},
+		KeywordNamespace: ansi.StylePrimitive{
+			Color: new("#FF5F87"),
+		},
+		KeywordType: ansi.StylePrimitive{
+			Color: new("#6E6ED8"),
+		},
+		Operator: ansi.StylePrimitive{
+			Color: new("#EF8080"),
+		},
+		Punctuation: ansi.StylePrimitive{
+			Color: new("#E8E8A8"),
+		},
+		Name: ansi.StylePrimitive{
+			Color: new("#C4C4C4"),
+		},
+		NameBuiltin: ansi.StylePrimitive{
+			Color: new("#FF8EC7"),
+		},
+		NameTag: ansi.StylePrimitive{
+			Color: new("#B083EA"),
+		},
+		NameAttribute: ansi.StylePrimitive{
+			Color: new("#7A7AE6"),
+		},
+		NameClass: ansi.StylePrimitive{
+			Color:     new("#F1F1F1"),
+			Underline: boolptr(true),
+			Bold:      boolptr(true),
+		},
+		NameDecorator: ansi.StylePrimitive{
+			Color: new("#FFFF87"),
+		},
+		NameFunction: ansi.StylePrimitive{
+			Color: new("#00D787"),
+		},
+		LiteralNumber: ansi.StylePrimitive{
+			Color: new("#6EEFC0"),
+		},
+		LiteralString: ansi.StylePrimitive{
+			Color: new("#C69669"),
+		},
+		LiteralStringEscape: ansi.StylePrimitive{
+			Color: new("#AFFFD7"),
+		},
+		GenericDeleted: ansi.StylePrimitive{
+			Color: new("#FD5B5B"),
+		},
+		GenericEmph: ansi.StylePrimitive{
+			Italic: boolptr(true),
+		},
+		GenericInserted: ansi.StylePrimitive{
+			Color: new("#00D787"),
+		},
+		GenericStrong: ansi.StylePrimitive{
+			Bold: boolptr(true),
+		},
+		GenericSubheading: ansi.StylePrimitive{
+			Color: new("#777777"),
+		},
+		Background: ansi.StylePrimitive{
+			BackgroundColor: new(bg),
+		},
+	}
+}
+
+func CodeBlockLight(bg string) *ansi.Chroma {
+	return &ansi.Chroma{
+		Text: ansi.StylePrimitive{
+			Color:           new("#2A2A2A"),
+			BackgroundColor: new(bg),
+		},
+		Error: ansi.StylePrimitive{
+			Color:           new("#F1F1F1"),
+			BackgroundColor: new("#FF5555"),
+		},
+		Comment: ansi.StylePrimitive{
+			Color: new("#8D8D8D"),
+		},
+		CommentPreproc: ansi.StylePrimitive{
+			Color: new("#FF875F"),
+		},
+		Keyword: ansi.StylePrimitive{
+			Color: new("#279EFC"),
+		},
+		KeywordReserved: ansi.StylePrimitive{
+			Color: new("#FF5FD2"),
+		},
+		KeywordNamespace: ansi.StylePrimitive{
+			Color: new("#FB406F"),
+		},
+		KeywordType: ansi.StylePrimitive{
+			Color: new("#7049C2"),
+		},
+		Operator: ansi.StylePrimitive{
+			Color: new("#FF2626"),
+		},
+		Punctuation: ansi.StylePrimitive{
+			Color: new("#FA7878"),
+		},
+		NameBuiltin: ansi.StylePrimitive{
+			Color: new("#0A1BB1"),
+		},
+		NameTag: ansi.StylePrimitive{
+			Color: new("#581290"),
+		},
+		NameAttribute: ansi.StylePrimitive{
+			Color: new("#8362CB"),
+		},
+		NameClass: ansi.StylePrimitive{
+			Color:     new("#212121"),
+			Underline: boolptr(true),
+			Bold:      boolptr(true),
+		},
+		NameConstant: ansi.StylePrimitive{
+			Color: new("#581290"),
+		},
+		NameDecorator: ansi.StylePrimitive{
+			Color: new("#A3A322"),
+		},
+		NameFunction: ansi.StylePrimitive{
+			Color: new("#019F57"),
+		},
+		LiteralNumber: ansi.StylePrimitive{
+			Color: new("#22CCAE"),
+		},
+		LiteralString: ansi.StylePrimitive{
+			Color: new("#7E5B38"),
+		},
+		LiteralStringEscape: ansi.StylePrimitive{
+			Color: new("#00AEAE"),
+		},
+		GenericDeleted: ansi.StylePrimitive{
+			Color: new("#FD5B5B"),
+		},
+		GenericEmph: ansi.StylePrimitive{
+			Italic: boolptr(true),
+		},
+		GenericInserted: ansi.StylePrimitive{
+			Color: new("#00D787"),
+		},
+		GenericStrong: ansi.StylePrimitive{
+			Bold: boolptr(true),
+		},
+		GenericSubheading: ansi.StylePrimitive{
+			Color: new("#777777"),
+		},
+		Background: ansi.StylePrimitive{
+			BackgroundColor: new(bg),
+		},
+	}
+}
+
 var MilpaNoTTY = ansi.StyleConfig{
 	Document: ansi.StyleBlock{
 		Margin: uintPointer(0),
@@ -186,11 +360,10 @@ var MilpaTrueColorDark = ansi.StyleConfig{
 		StyleBlock: ansi.StyleBlock{
 			StylePrimitive: ansi.StylePrimitive{
 				Color:           new("230"),
-				BackgroundColor: new("#2b3c2d"),
+				BackgroundColor: new("#204a27"),
 			},
 		},
-
-		Chroma: styles.DarkStyleConfig.CodeBlock.Chroma,
+		Chroma: CodeBlockDark("#204a27"),
 	},
 }
 
@@ -283,11 +456,11 @@ var MilpaTrueColorLight = ansi.StyleConfig{
 	CodeBlock: ansi.StyleCodeBlock{
 		StyleBlock: ansi.StyleBlock{
 			StylePrimitive: ansi.StylePrimitive{
-				BackgroundColor: new("#cefcd3"),
+				// BackgroundColor: new("#cee3c4"),
 			},
 		},
 
-		Chroma: styles.LightStyleConfig.CodeBlock.Chroma,
+		Chroma: CodeBlockLight("#f2f4c7"),
 	},
 }
 
@@ -332,7 +505,7 @@ var MilpaDark = ansi.StyleConfig{
 			},
 		},
 
-		Chroma: styles.DarkStyleConfig.CodeBlock.Chroma,
+		Chroma: CodeBlockDark("#373737"),
 	},
 }
 
@@ -407,7 +580,7 @@ var MilpaLight = ansi.StyleConfig{
 			},
 		},
 
-		Chroma: styles.LightStyleConfig.CodeBlock.Chroma,
+		Chroma: CodeBlockLight("193"),
 	},
 }
 
