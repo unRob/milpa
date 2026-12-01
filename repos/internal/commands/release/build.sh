@@ -14,10 +14,10 @@ fi
 
 @milpa.log info "Starting build for ${MILPA_ARG_TARGETS[*]}"
 mkdir -p "$output"
-parallel --progress --colsep '/' \
+parallel -t --colsep '/' \
   'GOOS={1} GOARCH={2} CGO_ENABLED=0 \
   go build -trimpath \
-    -ldflags="-s -w -X  main.version='"${MILPA_VERSION}"'" \
+    -ldflags="-s -w -X main.version='"${MILPA_VERSION}"'" \
     -o '"$output"'/{1}-{2} .' \
   ::: "${MILPA_ARG_TARGETS[@]}" || @milpa.fail "Failed during build"
 @milpa.log success "Build complete"
