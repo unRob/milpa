@@ -9,7 +9,7 @@ go 1.26.0
 require (
 	al.essio.dev/pkg/shellescape v1.6.1
 	charm.land/glamour/v2 v2.0.1
-	git.rob.mx/nidito/chinampa v0.4.1-0.20261201063911-5d709ec087df
+	git.rob.mx/nidito/chinampa v0.4.1
 	github.com/alecthomas/chroma/v2 v2.27.0
 	github.com/bmatcuk/doublestar/v4 v4.10.7
 	github.com/fatih/color v1.19.0

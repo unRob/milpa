@@ -51,8 +51,8 @@ dev.gaijin.team/go/exhaustruct/v5 v5.2.0/go.mod h1:5IshpqhgGdKIrF8lBmi3M6YKmI7T3
 dev.gaijin.team/go/golib v0.8.1 h1:JYju4x9BSo+QD/AYeHULVDcvEhiFg8wOi6pT0IaZF5E=
 dev.gaijin.team/go/golib v0.8.1/go.mod h1:c5fu7t1RSGMxSQgcUYO1sODbzsYnOCXJLmHeNG1Eb+0=
 dmitri.shuralyov.com/gpu/mtl v0.0.0-20190408044501-666a987793e9/go.mod h1:H6x//7gZCb22OMCxBHrMx7a5I7Hp++hsVxbQ4BYO7hU=
-git.rob.mx/nidito/chinampa v0.4.1-0.20261201063911-5d709ec087df h1:m6ugcHvrqr+WI9a2jGXxeenTGjOna+HncgaydXC/Eqo=
-git.rob.mx/nidito/chinampa v0.4.1-0.20261201063911-5d709ec087df/go.mod h1:L2tJ/chUNfLCV/XOwpQNCzEyQ2qDoz5BzpDUXIYQcqM=
+git.rob.mx/nidito/chinampa v0.4.1 h1:/E8n391WmQuGQ00/KmdYN52WhDCtCgZiyrdmBM6KQ10=
+git.rob.mx/nidito/chinampa v0.4.1/go.mod h1:L2tJ/chUNfLCV/XOwpQNCzEyQ2qDoz5BzpDUXIYQcqM=
 github.com/4meepo/tagalign v1.4.4 h1:052JDGj2pBORc6NkD30dDXpsUpoYszDeUwr9/5YZuVA=
 github.com/4meepo/tagalign v1.4.4/go.mod h1:00WwRjiuSbrRJnSVeGWPLp2epS5Q/l4UEy0apLLS37c=
 github.com/Abirdcfly/dupword v0.1.8 h1:SrhcUuGsROBuChFxHALRYzyyPODWn9zwghmzPvD9Cd8=
