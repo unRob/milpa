@@ -117,6 +117,9 @@
           <a href="#post-installsh"><code>post-install.sh</code></a>
         </li>
         <li>
+          <a href="#post-upgradesh"><code>post-upgrade.sh</code></a>
+        </li>
+        <li>
           <a href="#post-uninstallsh"><code>post-uninstall.sh</code></a>
         </li>
       </ul>
@@ -248,6 +251,10 @@
       <h2 class="content-header" id="post-installsh"><code>post-install.sh</code></h2><a aria-hidden="true" class="heading-anchor" href="#post-installsh" tabindex="-1">#</a>
     </div>
     <p>This hook is run after <code>milpa itself repo install</code> to bootstrap the installation of a remote repository (see <a href="/itself/repo/install/"><code>milpa itself repo install</code></a>). This hook must be a bash shell script with an <code>.sh</code> extension.</p>
+    <div class="content-header-wrapper">
+      <h2 class="content-header" id="post-upgradesh"><code>post-upgrade.sh</code></h2><a aria-hidden="true" class="heading-anchor" href="#post-upgradesh" tabindex="-1">#</a>
+    </div>
+    <p>This hook runs <strong>requesting user confirmation</strong> during <a href="/itself/repo/upgrade/"><code>milpa itself repo upgrade</code></a>. It must be a bash shell script with an <code>.sh</code> extension.</p>
     <div class="content-header-wrapper">
       <h2 class="content-header" id="post-uninstallsh"><code>post-uninstall.sh</code></h2><a aria-hidden="true" class="heading-anchor" href="#post-uninstallsh" tabindex="-1">#</a>
     </div>
