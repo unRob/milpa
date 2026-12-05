@@ -33,7 +33,7 @@ jobs:
       - name: shellcheck
         uses: ludeeus/action-shellcheck@2.0.0
         with:
-          version: 0.11.0
+          version: v0.11.0
           check_together: 'yes'
           ignore_paths: test/test_helper/bats-assert test/test_helper/bats-file test/test_helper/bats-support
 
