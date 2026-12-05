@@ -75,12 +75,12 @@ Completion ended with directive: ShellCompDirectiveDefault"
   run bash -c 'printf '%q' "$(COLORTERM="terminal.app" NO_COLOR="" COLOR=always MILPA_HELP_STYLE=auto milpa bad-command 2>&1)"'
   assert_success
   assert_output --regexp "$sameError"
-  # assert_output --regexp '\\E\[38;5;193;1m\\E\[0m\\E\[38;5;193;1m\\E\[0m\\E\[38;5;193;1m## \\E\[0m\\E\[38;5;193;1mUsage\\E\[0m'
+  assert_output --regexp '\\E\[38;5;193;1m## \\E\[m\\E\[38;5;193;1mUsage\\E\[m'
 
   run bash -c 'printf '%q' "$(COLORTERM="truecolor" NO_COLOR="" COLOR=always MILPA_HELP_STYLE=auto milpa bad-command 2>&1)"'
   assert_success
   assert_output --regexp "$sameError"
-  # assert_output --regexp '\\E\[38;2;192;227;147;1m\\E\[0m\\E\[38;2;192;227;147;1m\\E\[0m\\E\[38;2;192;227;147;1m## \\E\[0m\\E\[38;2;192;227;147;1mUsage\\E\[0m'
+  assert_output --regexp '\\E\[38;2;192;227;148;1m## \\E\[m\\E\[38;2;192;227;148;1mUsage\\E\[m'
 }
 
 @test "milpa with bad MILPA_ROOT" {

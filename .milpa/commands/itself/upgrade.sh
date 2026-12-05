@@ -13,4 +13,10 @@ read -r latest installed <<<"$versions"
 
 @milpa.log success "Upgrading to version $latest from $installed"
 export MILPA_VERSION="$latest"
+if brew list --versions milpa >/dev/null 2>&1; then
+  @milpa.log info "Detected homebrew install, upgrading using \`brew\`"
+  brew update || @milpa.fail "Could not update brew formulas"
+  exec brew upgrade milpa
+fi
+
 exec curl -L https://milpa.dev/install.sh | bash -

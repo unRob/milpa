@@ -5,16 +5,10 @@ package docs
 import (
 	"os"
 
-	"github.com/charmbracelet/glamour/ansi"
-	"github.com/charmbracelet/glamour/styles"
+	"charm.land/glamour/v2/ansi"
+	"git.rob.mx/nidito/chinampa/pkg/render"
 	"github.com/unrob/milpa/internal/constants"
 )
-
-func new(str string) *string { return &str }
-
-func uintPointer(number uint) *uint { return &number }
-
-func boolptr(b bool) *bool { return &b }
 
 func CodeBlockDark(bg string) *ansi.Chroma {
 	return &ansi.Chroma{
@@ -64,8 +58,8 @@ func CodeBlockDark(bg string) *ansi.Chroma {
 		},
 		NameClass: ansi.StylePrimitive{
 			Color:     new("#F1F1F1"),
-			Underline: boolptr(true),
-			Bold:      boolptr(true),
+			Underline: new(true),
+			Bold:      new(true),
 		},
 		NameDecorator: ansi.StylePrimitive{
 			Color: new("#FFFF87"),
@@ -86,13 +80,13 @@ func CodeBlockDark(bg string) *ansi.Chroma {
 			Color: new("#FD5B5B"),
 		},
 		GenericEmph: ansi.StylePrimitive{
-			Italic: boolptr(true),
+			Italic: new(true),
 		},
 		GenericInserted: ansi.StylePrimitive{
 			Color: new("#00D787"),
 		},
 		GenericStrong: ansi.StylePrimitive{
-			Bold: boolptr(true),
+			Bold: new(true),
 		},
 		GenericSubheading: ansi.StylePrimitive{
 			Color: new("#777777"),
@@ -148,8 +142,8 @@ func CodeBlockLight(bg string) *ansi.Chroma {
 		},
 		NameClass: ansi.StylePrimitive{
 			Color:     new("#212121"),
-			Underline: boolptr(true),
-			Bold:      boolptr(true),
+			Underline: new(true),
+			Bold:      new(true),
 		},
 		NameConstant: ansi.StylePrimitive{
 			Color: new("#581290"),
@@ -173,13 +167,13 @@ func CodeBlockLight(bg string) *ansi.Chroma {
 			Color: new("#FD5B5B"),
 		},
 		GenericEmph: ansi.StylePrimitive{
-			Italic: boolptr(true),
+			Italic: new(true),
 		},
 		GenericInserted: ansi.StylePrimitive{
 			Color: new("#00D787"),
 		},
 		GenericStrong: ansi.StylePrimitive{
-			Bold: boolptr(true),
+			Bold: new(true),
 		},
 		GenericSubheading: ansi.StylePrimitive{
 			Color: new("#777777"),
@@ -192,40 +186,45 @@ func CodeBlockLight(bg string) *ansi.Chroma {
 
 var MilpaNoTTY = ansi.StyleConfig{
 	Document: ansi.StyleBlock{
-		Margin: uintPointer(0),
+		Margin: new(uint(0)),
 		StylePrimitive: ansi.StylePrimitive{
 			Color:       nil,
 			BlockPrefix: "\n",
 			BlockSuffix: "\n",
 		},
 	},
+	BlockQuote: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{},
+		Indent:         new(uint(1)),
+		IndentToken:    new("| "),
+	},
 	List: ansi.StyleList{
 		LevelIndent: 2,
 		StyleBlock: ansi.StyleBlock{
-			Margin: uintPointer(2),
+			Margin: new(uint(2)),
 		},
 	},
 	Item: ansi.StylePrimitive{
 		BlockPrefix: "• ",
 	},
 	Strikethrough: ansi.StylePrimitive{
-		CrossedOut: boolptr(true),
+		CrossedOut: new(true),
 	},
 	Emph: ansi.StylePrimitive{
-		Italic: boolptr(false),
+		Italic: new(false),
 	},
 	Strong: ansi.StylePrimitive{
-		Bold: boolptr(false),
+		Bold: new(false),
 	},
 	Link: ansi.StylePrimitive{
-		Underline: boolptr(false),
+		Underline: new(false),
 	},
 	LinkText: ansi.StylePrimitive{
-		Bold: boolptr(false),
+		Bold: new(false),
 	},
 	H1: ansi.StyleBlock{
 		StylePrimitive: ansi.StylePrimitive{
-			Bold:   boolptr(false),
+			Bold:   new(false),
 			Prefix: "# ", // nolint:goconst
 			Suffix: "",
 		},
@@ -253,13 +252,13 @@ var MilpaNoTTY = ansi.StyleConfig{
 	H6: ansi.StyleBlock{
 		StylePrimitive: ansi.StylePrimitive{
 			Prefix: "###### ", // nolint:goconst
-			Bold:   boolptr(false),
+			Bold:   new(false),
 		},
 	},
 	Heading: ansi.StyleBlock{
 		StylePrimitive: ansi.StylePrimitive{
 			BlockSuffix: "\n",
-			Bold:        boolptr(false),
+			Bold:        new(false),
 		},
 	},
 	Code: ansi.StyleBlock{
@@ -272,44 +271,56 @@ var MilpaNoTTY = ansi.StyleConfig{
 
 var MilpaTrueColorDark = ansi.StyleConfig{
 	Document: ansi.StyleBlock{
-		Margin: uintPointer(0),
+		Margin: new(uint(0)),
 		StylePrimitive: ansi.StylePrimitive{
 			Color:       nil,
 			BlockPrefix: "\n",
 			BlockSuffix: "\n",
 		},
 	},
+	BlockQuote: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{},
+		Indent:         new(uint(1)),
+		IndentToken:    new("│ "),
+	},
 	List: ansi.StyleList{
 		LevelIndent: 2,
 		StyleBlock: ansi.StyleBlock{
-			Margin: uintPointer(2),
+			Margin: new(uint(2)),
 		},
 	},
 	Item: ansi.StylePrimitive{
 		BlockPrefix: "• ",
 	},
 	Strikethrough: ansi.StylePrimitive{
-		CrossedOut: boolptr(true),
+		CrossedOut: new(true),
+	},
+	Enumeration: ansi.StylePrimitive{
+		BlockPrefix: ". ",
 	},
 	Emph: ansi.StylePrimitive{
-		Italic: boolptr(true),
+		Italic: new(true),
 	},
 	Strong: ansi.StylePrimitive{
-		Bold: boolptr(true),
+		Bold: new(true),
+	},
+	HorizontalRule: ansi.StylePrimitive{
+		Color:  new("#96b452"),
+		Format: "\n--------\n", // nolint:goconst
 	},
 	Link: ansi.StylePrimitive{
 		Color:     new("30"),
-		Underline: boolptr(true),
+		Underline: new(true),
 	},
 	LinkText: ansi.StylePrimitive{
 		Color: new("35"),
-		Bold:  boolptr(true),
+		Bold:  new(true),
 	},
 	H1: ansi.StyleBlock{
 		StylePrimitive: ansi.StylePrimitive{
 			Color:           new("#cefcd3"),
 			BackgroundColor: new("#2b3c2d"),
-			Bold:            boolptr(true),
+			Bold:            new(true),
 			Prefix:          " ",
 			Suffix:          " ",
 		},
@@ -338,14 +349,14 @@ var MilpaTrueColorDark = ansi.StyleConfig{
 		StylePrimitive: ansi.StylePrimitive{
 			Prefix: "###### ",
 			Color:  new("35"),
-			Bold:   boolptr(false),
+			Bold:   new(false),
 		},
 	},
 	Heading: ansi.StyleBlock{
 		StylePrimitive: ansi.StylePrimitive{
 			BlockSuffix: "\n",
 			Color:       new("#c0e394"),
-			Bold:        boolptr(true),
+			Bold:        new(true),
 		},
 	},
 	Code: ansi.StyleBlock{
@@ -369,44 +380,56 @@ var MilpaTrueColorDark = ansi.StyleConfig{
 
 var MilpaTrueColorLight = ansi.StyleConfig{
 	Document: ansi.StyleBlock{
-		Margin: uintPointer(0),
+		Margin: new(uint(0)),
 		StylePrimitive: ansi.StylePrimitive{
 			Color:       nil,
 			BlockPrefix: "\n",
 			BlockSuffix: "\n",
 		},
 	},
+	BlockQuote: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{},
+		Indent:         new(uint(1)),
+		IndentToken:    new("│ "),
+	},
 	List: ansi.StyleList{
 		LevelIndent: 2,
 		StyleBlock: ansi.StyleBlock{
-			Margin: uintPointer(2),
+			Margin: new(uint(2)),
 		},
 	},
 	Item: ansi.StylePrimitive{
 		BlockPrefix: "• ",
 	},
 	Strikethrough: ansi.StylePrimitive{
-		CrossedOut: boolptr(true),
+		CrossedOut: new(true),
+	},
+	Enumeration: ansi.StylePrimitive{
+		BlockPrefix: ". ",
 	},
 	Emph: ansi.StylePrimitive{
-		Italic: boolptr(true),
+		Italic: new(true),
 	},
 	Strong: ansi.StylePrimitive{
-		Bold: boolptr(true),
+		Bold: new(true),
+	},
+	HorizontalRule: ansi.StylePrimitive{
+		Color:  new("#12731D"),
+		Format: "\n--------\n",
 	},
 	Link: ansi.StylePrimitive{
 		Color:     new("30"),
-		Underline: boolptr(true),
+		Underline: new(true),
 	},
 	LinkText: ansi.StylePrimitive{
 		Color: new("35"),
-		Bold:  boolptr(true),
+		Bold:  new(true),
 	},
 	H1: ansi.StyleBlock{
 		StylePrimitive: ansi.StylePrimitive{
 			Color:           new("#cefcd3"),
 			BackgroundColor: new("#2b3c2d"),
-			Bold:            boolptr(true),
+			Bold:            new(true),
 			Prefix:          " ",
 			Suffix:          " ",
 		},
@@ -435,14 +458,14 @@ var MilpaTrueColorLight = ansi.StyleConfig{
 		StylePrimitive: ansi.StylePrimitive{
 			Prefix: "###### ",
 			Color:  new("35"),
-			Bold:   boolptr(false),
+			Bold:   new(false),
 		},
 	},
 	Heading: ansi.StyleBlock{
 		StylePrimitive: ansi.StylePrimitive{
 			BlockSuffix: "\n",
 			Color:       new("#12731D"),
-			Bold:        boolptr(true),
+			Bold:        new(true),
 		},
 	},
 	Code: ansi.StyleBlock{
@@ -466,68 +489,55 @@ var MilpaTrueColorLight = ansi.StyleConfig{
 
 var MilpaDark = ansi.StyleConfig{
 	Document: ansi.StyleBlock{
-		Margin: uintPointer(0),
+		Margin: new(uint(0)),
 		StylePrimitive: ansi.StylePrimitive{
 			Color:       nil,
 			BlockPrefix: "\n",
 			BlockSuffix: "\n",
 		},
 	},
+	BlockQuote: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{},
+		Indent:         new(uint(1)),
+		IndentToken:    new("│ "),
+	},
 	List: ansi.StyleList{
 		StyleBlock: ansi.StyleBlock{
-			Margin: uintPointer(2),
+			Margin: new(uint(2)),
 		},
+	},
+	Item: ansi.StylePrimitive{
+		BlockPrefix: "• ",
+	},
+	Strikethrough: ansi.StylePrimitive{
+		CrossedOut: new(true),
+	},
+	Enumeration: ansi.StylePrimitive{
+		BlockPrefix: ". ",
+	},
+	Emph: ansi.StylePrimitive{
+		Italic: new(true),
+	},
+	Strong: ansi.StylePrimitive{
+		Bold: new(true),
+	},
+	HorizontalRule: ansi.StylePrimitive{
+		Color:  new("230"),
+		Format: "\n--------\n",
+	},
+	Link: ansi.StylePrimitive{
+		Color:     new("30"),
+		Underline: new(true),
+	},
+	LinkText: ansi.StylePrimitive{
+		Color: new("35"),
+		Bold:  new(true),
 	},
 	H1: ansi.StyleBlock{
 		StylePrimitive: ansi.StylePrimitive{
 			Color:           new("193"),
 			BackgroundColor: new("22"),
-			Bold:            boolptr(true),
-		},
-	},
-	Heading: ansi.StyleBlock{
-		StylePrimitive: ansi.StylePrimitive{
-			Color: new("193"),
-			Bold:  boolptr(true),
-		},
-	},
-	Code: ansi.StyleBlock{
-		StylePrimitive: ansi.StylePrimitive{
-			Color:           new("230"),
-			BackgroundColor: new("22"),
-		},
-	},
-	CodeBlock: ansi.StyleCodeBlock{
-		StyleBlock: ansi.StyleBlock{
-			StylePrimitive: ansi.StylePrimitive{
-				Color:           new("230"),
-				BackgroundColor: new("22"),
-			},
-		},
-
-		Chroma: CodeBlockDark("#373737"),
-	},
-}
-
-var MilpaLight = ansi.StyleConfig{
-	Document: ansi.StyleBlock{
-		Margin: uintPointer(0),
-		StylePrimitive: ansi.StylePrimitive{
-			Color:       nil,
-			BlockPrefix: "\n",
-			BlockSuffix: "\n",
-		},
-	},
-	List: ansi.StyleList{
-		StyleBlock: ansi.StyleBlock{
-			Margin: uintPointer(2),
-		},
-	},
-	H1: ansi.StyleBlock{
-		StylePrimitive: ansi.StylePrimitive{
-			Color:           new("193"),
-			BackgroundColor: new("22"),
-			Bold:            boolptr(true),
+			Bold:            new(true),
 			Prefix:          " ",
 			Suffix:          " ",
 		},
@@ -556,18 +566,129 @@ var MilpaLight = ansi.StyleConfig{
 		StylePrimitive: ansi.StylePrimitive{
 			Prefix: "###### ",
 			Color:  new("35"),
-			Bold:   boolptr(false),
+			Bold:   new(false),
+		},
+	},
+	Heading: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{
+			BlockSuffix: "\n",
+			Color:       new("193"),
+			Bold:        new(true),
+		},
+	},
+	Code: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{
+			Prefix:          " ",
+			Suffix:          " ",
+			Color:           new("230"),
+			BackgroundColor: new("22"),
+		},
+	},
+	CodeBlock: ansi.StyleCodeBlock{
+		StyleBlock: ansi.StyleBlock{
+			StylePrimitive: ansi.StylePrimitive{
+				Color:           new("230"),
+				BackgroundColor: new("22"),
+			},
+		},
+
+		Chroma: CodeBlockDark("#373737"),
+	},
+}
+
+var MilpaLight = ansi.StyleConfig{
+	Document: ansi.StyleBlock{
+		Margin: new(uint(0)),
+		StylePrimitive: ansi.StylePrimitive{
+			Color:       nil,
+			BlockPrefix: "\n",
+			BlockSuffix: "\n",
+		},
+	},
+	BlockQuote: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{},
+		Indent:         new(uint(1)),
+		IndentToken:    new("│ "),
+	},
+	List: ansi.StyleList{
+		StyleBlock: ansi.StyleBlock{
+			Margin: new(uint(2)),
+		},
+	},
+	Item: ansi.StylePrimitive{
+		BlockPrefix: "• ",
+	},
+	Strikethrough: ansi.StylePrimitive{
+		CrossedOut: new(true),
+	},
+	Enumeration: ansi.StylePrimitive{
+		BlockPrefix: ". ",
+	},
+	Emph: ansi.StylePrimitive{
+		Italic: new(true),
+	},
+	Strong: ansi.StylePrimitive{
+		Bold: new(true),
+	},
+	HorizontalRule: ansi.StylePrimitive{
+		Color:  new("22"),
+		Format: "\n--------\n",
+	},
+	Link: ansi.StylePrimitive{
+		Color:     new("30"),
+		Underline: new(true),
+	},
+	LinkText: ansi.StylePrimitive{
+		Color: new("35"),
+		Bold:  new(true),
+	},
+	H1: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{
+			Color:           new("193"),
+			BackgroundColor: new("22"),
+			Bold:            new(true),
+			Prefix:          " ",
+			Suffix:          " ",
+		},
+	},
+	H2: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{
+			Prefix: "## ",
+		},
+	},
+	H3: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{
+			Prefix: "### ",
+		},
+	},
+	H4: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{
+			Prefix: "#### ",
+		},
+	},
+	H5: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{
+			Prefix: "##### ",
+		},
+	},
+	H6: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{
+			Prefix: "###### ",
+			Color:  new("35"),
+			Bold:   new(false),
 		},
 	},
 	Heading: ansi.StyleBlock{
 		StylePrimitive: ansi.StylePrimitive{
 			Color:       new("28"),
-			Bold:        boolptr(true),
+			Bold:        new(true),
 			BlockSuffix: "\n",
 		},
 	},
 	Code: ansi.StyleBlock{
 		StylePrimitive: ansi.StylePrimitive{
+			Prefix:          " ",
+			Suffix:          " ",
 			Color:           new("22"),
 			BackgroundColor: new("194"),
 		},
@@ -585,11 +706,11 @@ var MilpaLight = ansi.StyleConfig{
 }
 
 func init() {
-	styles.LightStyleConfig = MilpaTrueColorLight
-	styles.DarkStyleConfig = MilpaTrueColorDark
-	styles.NoTTYStyleConfig = MilpaNoTTY
+	render.Style.Dark = MilpaTrueColorDark
+	render.Style.Light = MilpaTrueColorLight
+	render.Style.NoTTY = MilpaNoTTY
 	if os.Getenv(constants.EnvVarColorBitDepth) != "truecolor" {
-		styles.LightStyleConfig = MilpaLight
-		styles.DarkStyleConfig = MilpaDark
+		render.Style.Light = MilpaLight
+		render.Style.Dark = MilpaDark
 	}
 }
