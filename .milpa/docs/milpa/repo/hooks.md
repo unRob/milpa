@@ -11,11 +11,11 @@ This hook runs before invoking any command from your repo, and may be useful to 
 
 ## `post-install.sh`
 
-This hook is run after `milpa itself repo install` to bootstrap the installation of a remote repository (see [`milpa itself repo install`](/.milpa/commands/itself/repo/install.md)). This hook must be a bash shell script with an `.sh` extension.
+This hook is run after `milpa itself repo install` to bootstrap the installation of a remote repository (see [`milpa itself repo install`](/.milpa/commands/itself/repo/install.md)). This hook must be a bash shell script with an `.sh` extension. The `MILPA_REPO` environment variable available to this hook contains a path to the installed repository.
 
 ## `post-upgrade.sh`
 
-This hook runs **requesting user confirmation** during [`milpa itself repo upgrade`](/.milpa/commands/itself/repo/upgrade.md). It must be a bash shell script with an `.sh` extension.
+This hook runs **requesting user confirmation** during [`milpa itself repo upgrade`](/.milpa/commands/itself/repo/upgrade.md). It must be a bash shell script with an `.sh` extension. The `MILPA_REPO` environment variable available to this hook contains a path to the upgraded repository.
 
 ## `post-uninstall.sh`
 

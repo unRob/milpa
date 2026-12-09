@@ -66,8 +66,7 @@ fi
 @milpa.log info "Running repo setup tasks"
 if [[ -f "$new_repo/hooks/post-install.sh" ]]; then
   @milpa.log info "Running post-install hook"
-  #shellcheck disable=1090,1091
-  source "$new_repo/hooks/post-install.sh" || @milpa.fail "Could not run post-install hook to completion"
+  MILPA_REPO="$new_repo" bash "$new_repo/hooks/post-install.sh" || @milpa.fail "Repo installed, but failed run post-install hook to completion"
 fi
 
 @milpa.log complete "Repo installed at $new_repo"

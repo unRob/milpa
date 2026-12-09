@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
 # Copyright © 2021 Roberto Hidalgo <milpa@un.rob.mx>
+@milpa.load_util user-input
 
 MILPA_REPOS_USER="${XDG_DATA_HOME:-$HOME}/.local/share/milpa/clones"
 MILPA_REPOS_GLOBAL="${MILPA_ROOT}/repos"
@@ -18,12 +19,16 @@ else
 fi
 
 if [[ -f "$MILPA_ARG_PATH/hooks/post-uninstall.sh" ]]; then
+  @milpa.log warn "Post-install hook found"
+
   @milpa.log info "Running post-uninstall hook"
-  # run in a subshell so we don't care if it uninstall hook does weird stuff
-  (
-    #shellcheck disable=1090,1091
-    source "$MILPA_ARG_PATH/hooks/post-uninstall.sh"
-  ) || @milpa.log warning "Could not run post-uninstall hook to completion"
+  if @milpa.confirm "Continue?"; then
+    @milpa.log warn "Running post-uninstall hook at $(pwd)/hooks/post-uninstall.sh"
+    #shellcheck disable=SC1091
+    MILPA_REPO="" bash "hooks/post-uninstall.sh" || @milpa.log error "post-uninstall hook failed for $1"
+  else
+    @milpa.log info "post-upgrade hook skipped"
+  fi
 fi
 
 @milpa.log complete "$MILPA_ARG_PATH uninstalled"
