@@ -16,7 +16,7 @@ function upgrade_repo() {
     if @milpa.confirm "Continue?"; then
       @milpa.log warn "Running post-upgrade hook at $(pwd)/hooks/post-upgrade.sh"
       #shellcheck disable=SC1091
-      source "hooks/post-upgrade.sh"
+      MILPA_REPO="$1" bash "hooks/post-upgrade.sh" || @milpa.log error "post-upgrade hook failed for $1"
     else
       @milpa.log info "post-upgrade hook skipped"
     fi
